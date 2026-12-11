@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>THE LAST EXIT</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+
+ margin:0;background:#080808;color:white;
+
+ font-family:Arial;text-align:center;
+
+ overflow:hidden;
+
+}
+
+h1{color:#ff2222;letter-spacing:5px}
+
+#game{
+
+ width:100%;height:65vh;
+
+ background:linear-gradient(#151515,#030303);
+
+ position:relative;overflow:hidden;
+
+ border:2px solid #333;
+
+}
+
+#player{
+
+ position:absolute;bottom:70px;left:35px;
+
+ width:30px;height:40px;background:#eee;
+
+}
+
+#floor{
+
+ position:absolute;bottom:0;width:100%;
+
+ height:60px;background:#292929;
+
+}
+
+#exit{
+
+ position:absolute;bottom:60px;right:35px;
+
+ width:55px;height:100px;
+
+ background:#8b0000;border:4px solid #ff3333;
+
+}
+
+#message{color:#ff3333;font-weight:bold}
+
+button{
+
+ background:#a00000;color:white;border:0;
+
+ padding:15px 25px;margin:8px;
+
+ border-radius:8px;font-size:17px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>THE LAST EXIT</h1>
+
+<p>There is only one way out...</p>
+
+<div id="game">
+
+ <div id="player"></div>
+
+ <div id="exit"></div>
+
+ <div id="floor"></div>
+
+</div>
+
+<p id="message">Find the EXIT. Trust nothing.</p>
+
+<button onclick="move(-1)">LEFT</button>
+
+<button onclick="move(1)">RIGHT</button>
+
+<button onclick="jump()">JUMP</button>
+
+<script>
+
+let x=35;
+
+let y=0;
+
+let jumping=false;
+
+let trick=false;
+
+const player=document.getElementById("player");
+
+const exit=document.getElementById("exit");
+
+const message=document.getElementById("message");
+
+function move(direction){
+
+ x=Math.max(0,Math.min(
+
+ document.getElementById("game").clientWidth-30,
+
+ x+direction*18));
+
+ player.style.left=x+"px";
+
+ if(x>document.getElementById("game").clientWidth-100){
+
+ message.textContent="YOU FOUND THE EXIT...";
+
+ if(!trick){
+
+ trick=true;
+
+ exit.style.background="#222";
+
+ message.textContent="HAHA! WRONG EXIT.";
+
+ setTimeout(()=>{
+
+ x=35;player.style.left=x+"px";
+
+ message.textContent="TRY AGAIN...";
+
+ },1000);
+
+ }
+
+ }
+
+}
+
+function jump(){
+
+ if(jumping)return;
+
+ jumping=true;
+
+ player.style.bottom="150px";
+
+ setTimeout(()=>{
+
+ player.style.bottom="70px";
+
+ jumping=false;
+
+ },450);
+
+}
+
+</script>
+
+</body>
+
+</html>
